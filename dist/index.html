@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head><link rel="icon" type="image/png" href="assets/favicon.png"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>پروتیل آکادمی | ورود</title><link rel="stylesheet" href="portal.css"><script src="portal.js" defer></script></head>
+<body>
+<main class="app-shell">
+  <section class="screen login-screen" id="login-screen" aria-labelledby="login-title">
+    <div class="login-card">
+      <aside class="side-panel" aria-label="بخش‌های آکادمی">
+        <div id="side-main"><div class="side-copy"><span class="side-kicker">یادگیری، قدم به قدم</span><h2>آینده را<br>با یادگیری بساز.</h2><p>مسیر یادگیری‌ات را از همین‌جا شروع کن و مهارت‌های تازه بساز.</p></div>
+        <div class="side-menu" aria-label="گزینه‌های آکادمی">
+          <button type="button" class="menu-row" data-side-view="learning"><span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5c2.6-.9 5.3-.6 8 1.2v12c-2.7-1.8-5.4-2.1-8-1.2zM20 5.5c-2.6-.9-5.3-.6-8 1.2v12c2.7-1.8 5.4-2.1 8-1.2z"/></svg></span><div><strong>مسیر آموزش</strong><small>یادگیری را از اینجا دنبال کنید</small></div></button>
+          <button type="button" class="menu-row" data-side-view="support"><span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 13v-2a8 8 0 0 1 16 0v2M4 13h3v5H5a1 1 0 0 1-1-1zm16 0h-3v5h2a1 1 0 0 0 1-1zm-3 5c0 2-2 2-4 2"/></svg></span><div><strong>تماس با پشتیبانی</strong><small>برای راهنمایی و همراهی</small></div></button>
+          <button type="button" class="menu-row" data-side-view="join"><span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19v-1a5.5 5.5 0 0 1 11 0v1zM18 8v6m-3-3h6"/></svg></span><div><strong>پیوستن به ما</strong><small>همراه خانوادهٔ پروتیل باشید</small></div></button>
+        </div><div class="side-bottom">یادگیری امروز، فرصت‌های فردا</div></div>
+        <section class="side-view" id="side-learning" aria-labelledby="learning-title" hidden>
+          <h2 id="learning-title" tabindex="-1">مسیر آموزش</h2>
+          <p>برای حرفه‌ای شدن در محیط کار، یادگیری مداوم و تقویت مهارت‌ها ضروری است. پروتیل آکادمی همراه توست تا قدم‌به‌قدم آموزش ببینی، تجربه‌های تازه به دست بیاوری و با اعتمادبه‌نفس در مسیر حرفه‌ای خودت رشد کنی.</p>
+          <button type="button" class="side-back">بازگشت</button>
+        </section>
+        <section class="side-view" id="side-support" aria-labelledby="support-title" hidden>
+          <h2 id="support-title" tabindex="-1">تماس با پشتیبانی</h2>
+          <p>پیشنهاد، شکایت یا پیام خود را با ما در میان بگذارید.</p>
+          <form class="side-form" id="support-form">
+            <label for="support-email">ایمیل</label><input id="support-email" name="email" type="email" autocomplete="email" placeholder="example@email.com" required>
+            <label for="support-message">پیام شما</label><textarea id="support-message" name="message" rows="5" placeholder="پیشنهاد یا شکایت خود را بنویسید" required></textarea>
+            <button type="submit" class="side-submit">ارسال پیام</button><p class="side-status" role="status" aria-live="polite"></p>
+          </form>
+          <button type="button" class="side-back">بازگشت</button>
+        </section>
+        <section class="side-view" id="side-join" aria-labelledby="join-title" hidden>
+          <h2 id="join-title" tabindex="-1">پیوستن به ما</h2>
+          <p>برای پیوستن به خانوادهٔ پروتیل، رزومهٔ به‌روز خود را انتخاب کنید.</p>
+          <form class="side-form" id="resume-form">
+            <label for="resume-file">ارسال رزومهٔ به‌روز</label><input id="resume-file" name="resume" type="file" accept=".pdf,.doc,.docx" required>
+            <button type="submit" class="side-submit">ارسال رزومه</button><p class="side-status" role="status" aria-live="polite"></p>
+          </form>
+          <button type="button" class="side-back">بازگشت</button>
+        </section>
+      </aside>
+      <div class="form-panel"><div class="form-inner">
+        <img class="brand-logo" src="assets/protail-academy.svg" alt="لوگوی پروتیل آکادمی">
+        <h1 id="login-title">خوش اومدی!</h1><p class="form-intro">برای ورود به آکادمی، اطلاعاتت رو وارد کن.</p>
+        <form id="login-form" novalidate>
+          <label for="username">نام کاربری</label><input id="username" name="username" type="text" autocomplete="username" placeholder="نام کاربری خود را وارد کنید" required>
+          <div class="pin-label"><label id="pin-label">رمز عبور</label><span>کد ۶ رقمی</span></div>
+          <div class="pin-wrap"><div class="pin-fields" role="group" aria-labelledby="pin-label"><input aria-label="رقم اول رمز" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="1"><input aria-label="رقم دوم رمز" type="password" inputmode="numeric" maxlength="1"><input aria-label="رقم سوم رمز" type="password" inputmode="numeric" maxlength="1"><input aria-label="رقم چهارم رمز" type="password" inputmode="numeric" maxlength="1"><input aria-label="رقم پنجم رمز" type="password" inputmode="numeric" maxlength="1"><input aria-label="رقم ششم رمز" type="password" inputmode="numeric" maxlength="1"></div><span id="pin-status" class="pin-status" aria-hidden="true"></span></div>
+          <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+          <button type="submit" id="login-button" class="primary-button">ورود به آکادمی</button>
+        </form>
+        <p class="form-note">یک قدم تا یادگیری فاصله داری.</p>
+      </div><div class="form-footer">PROTAIL <span>ACADEMY</span> <b>·</b> فضایی برای یادگیری</div></div>
+    </div>
+  </section>
+  <section class="screen loading-screen" id="loading-screen" aria-labelledby="loading-title" hidden><div class="loading-content"><div id="loading-image" class="loading-image"></div><h1 id="loading-title">در حال آماده‌سازی آکادمی</h1><p>چند لحظه همراه ما باشید</p><div class="progress-track" role="progressbar" aria-label="پیشرفت آماده‌سازی" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress"><div class="progress-fill" id="progress-fill"></div></div></div></section>
+  <section class="screen course-loading-screen" id="course-loading-screen" aria-live="polite" hidden><div class="course-loading-content"><img src="assets/protail-academy.svg" alt="پروتیل آکادمی"><div class="course-spinner" aria-hidden="true"></div><p>در حال آماده‌سازی آموزش</p></div></section>
+  <section class="screen home-screen" id="home-screen" aria-labelledby="home-title" hidden><header class="home-header"><img src="assets/protail-academy.svg" alt="پروتیل آکادمی"><button id="logout" class="logout" type="button">خروج</button></header><div class="home-body"><span class="eyebrow">پروتیل آکادمی</span><h1 id="home-title">سلام، علیرضا!</h1><p>آماده‌ای یادگیری رو ادامه بدی؟ مسیرت رو انتخاب کن.</p><div class="course-grid"><a href="training.html" class="course-card"><div class="course-art" aria-hidden="true"><svg viewBox="0 0 160 110" aria-hidden="true"><path d="M80 23c-7-8-20-3-19 8-11-2-16 9-10 16-9 5-6 18 2 20-3 10 5 18 14 15 3 8 13 7 13 0zM80 23c7-8 20-3 19 8 11-2 16 9 10 16 9 5 6 18-2 20 3 10-5 18-14 15-3 8-13 7-13 0zM65 36l8 8-7 8M95 36l-8 8 7 8M80 45v22"/></svg></div><div class="course-content"><span class="course-tag">مسیر آموزشی</span><h2>آموزش هوش مصنوعی</h2><p>از مفاهیم پایه تا شناخت ابزارها، قدم به قدم با هم یاد می‌گیریم.</p><span class="course-action">ورود به آموزش</span></div></a><a href="cashier.html" class="course-card"><div class="course-art" aria-hidden="true"><svg viewBox="0 0 160 110" aria-hidden="true"><path d="M56 22h48v67l-8-5-8 5-8-5-8 5-8-5-8 5zM65 40h30M65 50h30M65 60h18M65 70h24"/></svg></div><div class="course-content"><span class="course-tag">مسیر آموزشی</span><h2>صندوق</h2><p>از آماده‌سازی صندوق تا ثبت کالا، پرداخت و ارتباط حرفه‌ای با مشتری را یاد می‌گیریم.</p><span class="course-action">ورود به آموزش</span></div></a><div class="course-card course-card-soon"><div class="course-art" aria-hidden="true"><svg viewBox="0 0 160 110" aria-hidden="true"><circle cx="80" cy="34" r="10"/><circle cx="54" cy="49" r="8"/><circle cx="106" cy="49" r="8"/><path d="M63 76v-5c0-10 7-17 17-17s17 7 17 17v5zM38 81v-4c0-9 6-15 16-15M122 81v-4c0-9-6-15-16-15"/></svg></div><div class="course-content"><span class="course-tag">مسیر آموزشی</span><h2>فرهنگ سازمانی</h2><p>با ارزش‌ها، رفتار حرفه‌ای و شیوهٔ همکاری در محیط کار آشنا می‌شویم.</p><span class="course-action course-action-disabled" aria-disabled="true">ورود به آموزش <small>· به‌زودی</small></span></div></div><div class="course-card course-card-soon"><div class="course-art" aria-hidden="true"><svg viewBox="0 0 160 110" aria-hidden="true"><path d="M48 44h64l-5 42H53zM67 44v-7a13 13 0 0 1 26 0v7"/><path d="M67 60h26"/></svg></div><div class="course-content"><span class="course-tag">مسیر آموزشی</span><h2>فروشندگی</h2><p>مهارت‌های شناخت نیاز مشتری، معرفی کالا و همراهی او در خرید را مرور می‌کنیم.</p><span class="course-action course-action-disabled" aria-disabled="true">ورود به آموزش <small>· به‌زودی</small></span></div></div><div class="course-card course-card-soon"><div class="course-art" aria-hidden="true"><svg viewBox="0 0 160 110" aria-hidden="true"><path d="M42 84h76M48 84V27h64v57M48 47h64M48 66h64M58 37h10M77 37h17M58 56h18M85 56h14M58 75h11M80 75h20"/></svg></div><div class="course-content"><span class="course-tag">مسیر آموزشی</span><h2>مبانی چیدمان</h2><p>اصول اولیهٔ چیدمان کالا و نظم بخشیدن به فضای فروشگاه را یاد می‌گیریم.</p><span class="course-action course-action-disabled" aria-disabled="true">ورود به آموزش <small>· به‌زودی</small></span></div></div><div class="course-card course-card-soon"><div class="course-art" aria-hidden="true"><svg viewBox="0 0 160 110" aria-hidden="true"><path d="M41 83h78M48 83V30h64v53M48 49h64M48 67h64M59 40h16M85 40h15M59 59h12M82 59h18M59 76h19M90 76h10"/><path d="M111 19v13M104 25h14"/></svg></div><div class="course-content"><span class="course-tag">مسیر آموزشی</span><h2>چیدمان پیشرفته</h2><p>روش‌های تکمیلی چیدمان و بهبود نمایش کالا در فضای فروش را بررسی می‌کنیم.</p><span class="course-action course-action-disabled" aria-disabled="true">ورود به آموزش <small>· به‌زودی</small></span></div></div><div class="course-card course-card-soon"><div class="course-art" aria-hidden="true"><svg viewBox="0 0 160 110" aria-hidden="true"><circle cx="61" cy="37" r="9"/><circle cx="99" cy="37" r="9"/><path d="M43 70v-5c0-10 7-16 18-16 6 0 11 2 14 6M117 70v-5c0-10-7-16-18-16-6 0-11 2-14 6M80 80 66 66c-8-8 3-17 10-10l4 4 4-4c7-7 18 2 10 10z"/></svg></div><div class="course-content"><span class="course-tag">مسیر آموزشی</span><h2>نفوذ در قلب مشتریان</h2><p>راه‌های ساختن تجربه‌ای خوشایند و ارتباطی ماندگار با مشتری را بررسی می‌کنیم.</p><span class="course-action course-action-disabled" aria-disabled="true">ورود به آموزش <small>· به‌زودی</small></span></div></div></div></div></section>
+</main></body></html>

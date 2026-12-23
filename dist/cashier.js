@@ -1,0 +1,37 @@
+'use strict';
+const pages=[];
+COURSE.forEach((group,groupIndex)=>{pages.push({cover:true,groupIndex,title:group.title});group.slides.forEach(slide=>pages.push({groupIndex,slide,title:slide[0]}))});
+const coverPaths=[
+  '<rect x="25" y="32" width="70" height="56" rx="8"/><path d="m52 47 25 13-25 13z"/>',
+  '<circle cx="60" cy="35" r="12"/><path d="M34 87v-5c0-15 10-24 26-24s26 9 26 24v5z"/>',
+  '<rect x="30" y="30" width="60" height="64" rx="7"/><path d="M43 23h34v15H43zM42 53l5 5 9-10M64 55h14M42 73l5 5 9-10M64 75h14"/>',
+  '<circle cx="41" cy="37" r="10"/><circle cx="80" cy="37" r="10"/><path d="M22 84c0-14 7-22 19-22s19 8 19 22M60 84c0-14 7-22 20-22s19 8 19 22M44 94h32"/>',
+  '<path d="M25 33v54M34 33v54M39 33v54M48 33v54M54 33v54M64 33v54M69 33v54M79 33v54M85 33v54M94 33v54"/>',
+  '<rect x="23" y="33" width="74" height="54" rx="8"/><path d="M23 48h74M36 69h23M36 78h12"/><circle cx="80" cy="72" r="6"/>',
+  '<circle cx="60" cy="57" r="35"/><path d="M49 46c0-15 23-15 23 0 0 10-12 10-12 20M60 77v1"/>',
+  '<path d="M60 19 91 31v23c0 21-13 35-31 44C42 89 29 75 29 54V31zM46 57l10 10 20-22"/>',
+  '<rect x="28" y="24" width="64" height="70" rx="7"/><path d="M40 45h27M40 57h27M40 69h14M64 76l8 8 14-17"/>'
+];
+const nav=document.querySelector('#tree-nav'),menu=document.querySelector('#menu'),menuToggle=document.querySelector('.menu-toggle'),content=document.querySelector('#content'),prev=document.querySelector('#prev'),next=document.querySelector('#next'),count=document.querySelector('#count'),dots=document.querySelector('#dots');
+let current=0,pinned=false;
+function setMenu(open){menu.classList.toggle('open',open);menuToggle.setAttribute('aria-expanded',String(open))}
+function closeMenu(){pinned=false;setMenu(false)}
+menuToggle.addEventListener('click',()=>{pinned=!pinned;setMenu(pinned)});
+menu.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')setMenu(true)});
+menu.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!pinned)setMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+const progressFill=document.createElement('span');progressFill.className='progress-fill-bar';dots.replaceChildren(progressFill);dots.removeAttribute('aria-hidden');dots.setAttribute('role','progressbar');dots.setAttribute('aria-labelledby','count');dots.setAttribute('aria-valuemin','0');dots.setAttribute('aria-valuemax','100');
+COURSE.forEach((group,g)=>{const container=document.createElement('div');container.className='menu-group expanded';const toggle=document.createElement('button');toggle.type='button';toggle.className='menu-group-toggle';toggle.setAttribute('aria-label',group.title);const icon=document.createElement('span');icon.className='menu-icon';icon.setAttribute('aria-hidden','true');icon.innerHTML=`<svg viewBox="0 0 120 120" aria-hidden="true">${coverPaths[g]}</svg>`;const label=document.createElement('span');label.className='menu-label';label.textContent=group.title;toggle.append(icon,label);const items=document.createElement('div');items.className='menu-items';pages.forEach((page,i)=>{if(page.groupIndex!==g)return;const button=document.createElement('button');button.type='button';button.className='menu-item';button.textContent=page.cover?'کاور بخش':page.title;button.dataset.index=i;button.addEventListener('click',()=>{show(i);closeMenu()});items.append(button)});toggle.addEventListener('click',()=>{if(!menu.classList.contains('open')){pinned=true;setMenu(true);container.classList.add('expanded')}else container.classList.toggle('expanded')});toggle.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')container.classList.add('expanded')});container.append(toggle,items);nav.append(container)});
+function show(i){
+ current=Math.min(pages.length-1,Math.max(0,i));const page=pages[current],group=COURSE[page.groupIndex];content.replaceChildren();const section=document.createElement('section');section.className='slide'+(page.cover?' cover':'');
+ if(page.cover){section.innerHTML=`<div><span class="eyebrow">آموزش صندوقداری · پروتیل آکادمی</span><h1>${page.title}</h1><p>در این بخش، موضوعات کاربردی را همراه با تصویر و مثال مرور می‌کنیم.</p></div><div class="visual"><svg class="cover-icon" viewBox="0 0 120 120" aria-hidden="true">${coverPaths[page.groupIndex]}</svg></div>`}
+ else{
+  const [title,text,image,source,question,answer,video]=page.slide;const ref=SOURCES[source];
+  section.innerHTML=`<div><span class="eyebrow">آموزش صندوق · ${group.title}</span><h1>${title}</h1><p>${text}</p><div class="source">منبع: <a href="${ref[1]}" target="_blank" rel="noopener noreferrer">${ref[0]}</a></div><div class="actions"></div>${question?`<div class="quiz"><button type="button" aria-expanded="false">${question}</button><div class="answer" hidden>${answer}</div></div>`:''}</div><figure class="visual"><img src="images/cashier/${image}" alt="تصویر مرتبط با ${title}"><figcaption>تصویر از فایل آموزشی صندوق پروتیل</figcaption></figure>`;
+  const quiz=section.querySelector('.quiz button');if(quiz)quiz.addEventListener('click',()=>{const a=quiz.nextElementSibling;a.hidden=!a.hidden;quiz.setAttribute('aria-expanded',String(!a.hidden))});
+  if(video){const action=document.createElement('button');action.type='button';action.className='play';action.textContent='پخش ویدیو';const visual=section.querySelector('.visual');action.addEventListener('click',()=>{if(visual.querySelector('iframe')){visual.replaceChildren();const img=document.createElement('img');img.src=`images/cashier/${image}`;img.alt=`تصویر مرتبط با ${title}`;const cap=document.createElement('figcaption');cap.textContent='تصویر از فایل آموزشی صندوق پروتیل';visual.append(img,cap);return}visual.replaceChildren();const frame=document.createElement('iframe');frame.title=`ویدئوی ${title}`;frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';frame.referrerPolicy='strict-origin-when-cross-origin';frame.allowFullscreen=true;frame.src=`https://www.youtube.com/embed/${video.id}?start=${video.start}&end=${video.end}&autoplay=1&rel=0`;const note=document.createElement('div');note.className='video-note';note.textContent=video.info;const link=document.createElement('a');link.href=`https://www.youtube.com/watch?v=${video.id}&t=${video.start}s`;link.target='_blank';link.rel='noopener noreferrer';link.textContent='مشاهده در یوتیوب';visual.append(frame,note,link)});section.querySelector('.actions').append(action)}
+ }
+ content.append(section);progressFill.style.width=`${(current+1)/pages.length*100}%`;dots.setAttribute('aria-valuenow',String(Math.round((current+1)/pages.length*100)));prev.disabled=current===0;next.disabled=current===pages.length-1;count.textContent=`صفحهٔ ${(current+1).toLocaleString('fa-IR')} از ${pages.length.toLocaleString('fa-IR')}`;
+ document.querySelectorAll('.menu-group-toggle').forEach((button,g)=>button.classList.toggle('active',g===page.groupIndex));document.querySelectorAll('[data-index]').forEach(el=>{if(Number(el.dataset.index)===current)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});history.replaceState(null,'',`#slide-${current}`)
+}
+prev.addEventListener('click',()=>show(current-1));next.addEventListener('click',()=>show(current+1));document.addEventListener('keydown',e=>{if(e.target.closest('button,a,input,textarea,iframe'))return;if(e.key==='ArrowLeft')show(current+1);if(e.key==='ArrowRight')show(current-1)});const match=location.hash.match(/^#slide-(\d+)$/);show(match?Number(match[1]):0);

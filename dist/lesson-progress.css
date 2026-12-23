@@ -1,0 +1,11 @@
+﻿/* Consistent centered progress indicator for every course. */
+footer .progress{position:relative;display:flex;justify-content:center;align-items:center;width:100%;min-height:20px;gap:0}
+footer .progress #count{position:absolute;right:calc(50% + 132px);white-space:nowrap}
+footer .progress .dots{display:block;position:relative;flex:none;width:240px;min-width:0;height:8px;overflow:hidden;border-radius:999px;background:#dce7e5;direction:rtl}
+footer .progress .progress-fill-bar{display:block;height:100%;width:0;border-radius:inherit;background:#1b9984;transition:width .25s ease}
+@media(max-width:520px){footer .progress{flex-direction:column;gap:4px}footer .progress #count{position:static}footer .progress .dots{width:min(240px,calc(100vw - 90px))}}
+@media(prefers-reduced-motion:reduce){footer .progress .progress-fill-bar{transition:none}}
+header .course-heading{display:flex;align-items:baseline;gap:8px;line-height:1.5}
+header .course-heading .course-heading-divider{color:#a7c8ca;font-weight:400;font-size:.85em}
+header .course-heading .course-heading-name{color:inherit;font-weight:400;font-size:.75em}
+@media(max-width:520px){header .course-heading{gap:5px}header .course-heading .course-heading-name{font-size:.72em}}
