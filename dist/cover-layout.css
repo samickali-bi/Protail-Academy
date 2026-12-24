@@ -1,0 +1,7 @@
+.section-cover:not([hidden]){display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.section-cover .cover-visual{order:-1;display:grid;place-items:center;width:180px;height:180px;margin:0 0 14px;padding:26px;border-radius:22px;background:#102d4b;color:#84e4cf}
+.section-cover .cover-visual svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.section-cover h2{margin:8px 0}
+.hero-layout{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}
+.hero-layout>.graphic{order:-1}
+@media(max-width:700px){.section-cover .cover-visual{width:120px;height:120px;padding:18px;margin-bottom:8px}}
